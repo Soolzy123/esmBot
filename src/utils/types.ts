@@ -28,6 +28,7 @@ export interface CommandsConfig {
     application: boolean;
   };
   blacklist: string[];
+  allowlist?: string[];
 }
 
 export type ExtCommand = {
