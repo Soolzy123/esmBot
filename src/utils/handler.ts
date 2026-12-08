@@ -28,6 +28,7 @@ let queryValue = 0;
 const cmdPath = resolve(import.meta.dirname, "..", "..", "commands");
 
 const blacklist = (commandConfig as CommandsConfig).blacklist;
+const allowlist = (commandConfig as CommandsConfig).allowlist;
 
 /**
  * Load a command into memory.
@@ -64,6 +65,11 @@ export async function load(command: string): Promise<
 
   let fullCommandName = commandName;
   if (subPath.length > 0) fullCommandName = `${subPath.join(" ")} ${commandName}`;
+
+  if (allowlist?.length && !allowlist.includes(fullCommandName)) {
+    log("warn", `Skipped command not present in allowlist: ${command}...`);
+    return;
+  }
 
   if (blacklist.includes(subPath[0]) || blacklist.includes(fullCommandName)) {
     log("warn", `Skipped loading blacklisted command ${command}...`);
