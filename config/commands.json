@@ -1,7 +1,8 @@
 {
   "types": {
-    "classic": true,
+    "classic": false,
     "application": true
   },
-  "blacklist": []
+  "blacklist": [],
+  "allowlist": ["gif"]
 }
